@@ -1,4 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+// Keep scaffold/upgrade tests independent of machine-level Haft installation.
+vi.mock('../../src/haft.js', async importOriginal => ({
+  ...await importOriginal<typeof import('../../src/haft.js')>(),
+  installHaft: vi.fn(async () => ({ ok: true, output: 'fixture' })),
+}));
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync, rmSync, cpSync, symlinkSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
