@@ -226,11 +226,12 @@ The other upstream projects NONoise integrates (superpowers, Impeccable, skill-c
 NONoise 1.7.0 requires Haft for FPF work in native and embed modes. Scaffold and
 upgrade install the SHA-256-verified `russosalv/haft` fork `v9.1.1-nonoise.2` once
 per machine in `~/.local/bin`, then initialize selected hosts non-interactively.
-This candidate pin fixes upstream v9.1.0 initialization dates and decision
-replacement order. It is not published yet; release is gated as described in
-[release preparation](docs/haft-release-nonoise-2.md)
-([planned release](https://github.com/russosalv/haft/releases/tag/v9.1.1-nonoise.2):
-linux-amd64, linux-arm64, darwin-arm64). Windows users need WSL.
+This published pin fixes upstream v9.1.0 initialization dates and decision
+replacement order. Checksum, native platform and default public-download scaffold
+validation passed; see the [validation record](docs/haft-release-nonoise-2.md).
+The [Haft release](https://github.com/russosalv/haft/releases/tag/v9.1.1-nonoise.2)
+provides linux-amd64, linux-arm64 and darwin-arm64 assets. Windows users need WSL.
+NONoise 1.9.1 remains local and unpublished.
 
 `quint-fpf` is the stable adapter name for Haft's `h-*` skills. Architecture
 reviews persist ProblemCards, variants and decisions in `.haft/`; the explicit

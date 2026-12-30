@@ -514,13 +514,13 @@ a lightweight decision needs no Haft runtime. The installation below is unchange
 Scaffold and `--upgrade` install Haft in both native and embed modes. The temporary
 MIT fork `russosalv/haft`, pinned to `v9.1.1-nonoise.2`, fixes the validity dates
 that make upstream v9.1.0 initialization fail after 2026-09-18 (upstream #122),
-and corrects decision replacement order. This is an unpublished candidate pin;
-see the [release gates](haft-release-nonoise-2.md) before shipping NONoise.
-The planned release in the standalone repository (not a GitHub fork) is
+and corrects decision replacement order. The standalone repository (not a GitHub
+fork) has published
 [`russosalv/haft` v9.1.1-nonoise.2](https://github.com/russosalv/haft/releases/tag/v9.1.1-nonoise.2).
-Linux assets are built outside CI; darwin-arm64 is built by the manual
-`nonoise-darwin.yml` workflow on a macOS runner, which appends its line to
-`checksums.txt`. The inherited upstream workflows are disabled in that repository.
+CI, native Linux amd64/ARM64 and Darwin ARM64 checks, public asset digest checks,
+and a packed 1.9.1 fresh scaffold using the default public URL passed; see the
+[validation record](haft-release-nonoise-2.md) for scope and limitations.
+NONoise 1.9.1 remains local and unpublished.
 The fork adds schema migration 60: returning to upstream requires an upstream
 release that includes it. Maintainers can then change `HAFT_REPO` and `HAFT_VERSION`
 in `src/haft.ts`.
@@ -573,7 +573,7 @@ A process crash can leave a `.nonoise-quint-preserved-*` directory containing
 `original`; retain it and restore that entry to `.quint` before retrying. Historical `docs/prd/*/audit/*-fpf/` data stays;
 new reviews link `.haft/` records instead of creating another audit register.
 
-For unpublished-release validation only, serve the prepared artifacts locally:
+For local-mirror validation, serve the prepared artifacts locally:
 
 ```sh
 python3 -m http.server 8765 --bind 127.0.0.1 --directory /haft-release

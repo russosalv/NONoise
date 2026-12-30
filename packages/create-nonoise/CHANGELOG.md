@@ -4,7 +4,7 @@
 
 ### Patch Changes
 
-- Prepare the Haft v9.1.1-nonoise.2 pin and align decision replacement guidance with h-decide: require explicit operator authorization, create the successor before superseding the old ID, preserve partial results, keep the post-link lineage check read-only, and ensure h-verify never performs replacement. Release remains gated on checksum-verified fork assets and binary/platform smoke tests.
+- Pin published Haft v9.1.1-nonoise.2 and align decision replacement guidance with h-decide: require explicit operator authorization, create the successor before superseding the old ID, preserve partial results, keep the post-link lineage check read-only, and ensure h-verify never performs replacement. Haft CI, public asset digests, native platform checks and a packed fresh scaffold using the default public URL are verified; prior CLI upgrade checks used a loopback mirror. NONoise 1.9.1 remains local and unpublished.
 - Isolate CLI tests with disposable home directories and an offline fetch guard.
 
 ## 1.9.0

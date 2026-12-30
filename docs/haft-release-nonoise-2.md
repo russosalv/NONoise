@@ -1,29 +1,38 @@
 # Haft v9.1.1-nonoise.2 release preparation
 
-Status: unpublished candidate. No release asset was fetched or validated during
-this offline NONoise change. The pin alone does not establish availability.
-Historical v9.1.1-nonoise.1 validation and changelog entries remain historical.
+Status: Haft v9.1.1-nonoise.2 is published and verified as recorded below.
+NONoise 1.9.1 remains local and unpublished. This documentation follow-up uses
+operator-supplied evidence; it does not fetch assets or repeat network validation.
 
-Release order:
+Published Haft validation (2026-12-30, operator-supplied):
 
-1. Finish and review the separate Haft source correction. Its installed
-   `h-decide` must specify create-first replacement through the CLI, precise old
-   and new DecisionRecord IDs, and recovery after partial or unknown outcomes.
-   Only a direct explicit operator request authorizes replacement; installed
-   skills define procedure. The post-link `haft_query(action="related")` lineage
-   check for both IDs is read-only. `h-verify` may write baseline, evidence,
-   measure and drain records, but never performs replacement. NONoise adapters
-   defer to `h-decide`.
-2. Publish the fork tag v9.1.1-nonoise.2 with all three assets:
-   `haft-linux-amd64.tar.gz`, `haft-linux-arm64.tar.gz`, and
-   `haft-darwin-arm64.tar.gz`. Verify each against release `checksums.txt` and
-   smoke the reported version, init/upgrade, and corrected decision workflow.
-3. Only after those gates pass, release the prepared NONoise hotfix by pushing
-   its approved version tag. The Release workflow runs on `v*` tag pushes
-   (also workflow_call/workflow_dispatch), checks out the selected ref, validates,
-   packs and publishes with npm provenance; it has no main-branch guard.
-   Local preparation does not push, tag or publish. Source integration on main
-   can cherry-pick the three source fix commits without the hotfix version bump.
+- [Release v9.1.1-nonoise.2](https://github.com/russosalv/haft/releases/tag/v9.1.1-nonoise.2)
+  uses exact source `810beb4345f0033936d95009fb54c2e74710b530`.
+  CI run `52751778790` passed 4/4. All four public downloads (three platform
+  archives and `checksums.txt`) matched the verified CI archive digests byte for byte.
+- Native Linux amd64, Linux ARM64 and Darwin ARM64 version/init/upgrade checks
+  passed, preserving the exact old ledger. Decision create/link/lineage/retry
+  checks passed. Only a direct explicit operator request authorizes replacement;
+  adapters defer to installed `h-decide`. Post-link lineage queries are read-only;
+  `h-verify` may write verification records but never performs replacement.
+- An actual fresh scaffold from packed create-nonoise 1.9.1 used the default
+  public download URL, with no mirror. It installed binary SHA256
+  `90dccfc8d1bafd8e2bb85f5f341396ee00358856e75f6545aa122f2a8eb8da2b`,
+  reported version .2 and exact commit `810beb43`, and installed both Claude and
+  Codex host skills. The CLI ran from the extracted audited pack with a frozen
+  local dependency tree. Consumer `pnpm add --offline` lacked metadata, so this
+  does not establish a full consumer installation.
+- Earlier actual CLI .1 → .2 and repeated-upgrade checks used a loopback mirror,
+  preserved the exact old record and retained one record. They were not public
+  download upgrade tests and are distinct from CI and the public fresh scaffold.
+- Claude hotfix review: GO, with no P0/P1 findings.
+
+NONoise release remains a separate action. The Release workflow runs on `v*`
+tag pushes (also workflow_call/workflow_dispatch), validates and packs the
+selected ref, then publishes with npm provenance; it has no main-branch guard.
+No tag, push or publication is authorized by this follow-up.
+
+Historical local preparation and validation (before Haft publication):
 
 Local v1.9.1 hotfix preparation starts from the exact published v1.9.0 commit
 `6907f32f6414897fdf7878f21d9a2cc80a6b09d0`, applies only the three fix commits,
@@ -33,7 +42,7 @@ pre-existing changesets remain byte-identical and unconsumed. The following
 validation notes describe the earlier source candidate, before this hotfix bump.
 
 Local regression tests use disposable fixtures and mocked Haft operations;
-they do not prove the unpublished binary's behavior or platform smoke results.
+they did not establish binary behavior or platform smoke results.
 
 Candidate validation:
 
@@ -49,8 +58,8 @@ The initial restricted run hit sandbox `EPERM` for tar and loopback listening;
 the local-process/loopback rerun passed. An initial full-suite run attempted the
 unpublished default GitHub checksum URL and returned 404; remaining runs blocked
 external fetches. No unpublished release asset was downloaded. No real project
-ledger or Deda workspace was used. Binary behavior and all-platform smoke remain
-unverified until the separate fork release gates above pass.
+ledger or Deda workspace was used. Binary behavior and platform smoke were unverified at that stage; the later
+operator-supplied results above supersede that limitation.
 
 Review follow-up validation (2026-12-30, local branch only):
 
@@ -81,8 +90,7 @@ Review follow-up validation (2026-12-30, local branch only):
   text and hashes. Final `pnpm -r run test -- --maxWorkers=1 --minWorkers=1`:
   **28 files, 325 tests passed**, including 18 Haft tests and the guard regression.
 - No real user ledger was used. No network release validation, package version
-  bump, push, tag or publication occurred. Pin remains the unpublished .2
-  candidate; checksum-verified assets and all-platform smoke remain release gates.
+  bump, push, tag or publication occurred. At that stage the .2 pin was unpublished and asset/platform checks were pending.
 
 Hotfix v1.9.1 fixture validation (2026-12-30):
 
@@ -102,10 +110,12 @@ Hotfix v1.9.1 fixture validation (2026-12-30):
   fallback URL v1.9.1. Roots are README.md, package.json, bin, dist, skills and
   templates. No Git metadata, home paths, private-key headers, .haft ledgers,
   environment files, node_modules or user-data directories were included.
-- SHA256 of create-nonoise-1.9.1.tgz:
+- Historical SHA256 of the earlier create-nonoise-1.9.1.tgz (before this docs follow-up):
   `9451c2132e75ed0532ddafc22430d06662597598513feb4a7fb0c3f27b5a7c4c`.
 - Both pre-existing changesets are byte-identical to v1.9.0 and unconsumed;
   only haft-decision-order.md was consumed into the patch changelog.
   Workflows are unchanged. No changeset version, push, merge, tag or publish.
-- Remaining release gates: checksum-verified Haft .2 assets and binary/platform
-  smoke validation. The local package is preparation, not release approval.
+- Haft asset and platform checks were pending at this historical checkpoint;
+  the published validation above supersedes that status. NONoise 1.9.1 remains
+  local and unpublished. The follow-up pack digest is reported separately,
+  outside package contents, to avoid a recursive archive hash.
