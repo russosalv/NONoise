@@ -64,14 +64,21 @@ is not a binding route. Discover `haft interface decision.decide --json`, run
 the spec-binding preflight, and use the reviewed input-file CLI route specified
 by `h-decide`. Do not bypass kernel errors or invent refs.
 
-For replacement, the installed `h-decide` is the authority: create the successor
-first, retain its exact returned new DecisionRecord ID, then supersede the exact
-old DecisionRecord ID with that new ID through the documented CLI route. Never
-use an MCP supersede alias or probe unknown capabilities. Verification is
-read-only; it does not authorize or perform replacement. If creation succeeds
-but supersession fails, retain the new ID and report the old ID, new ID and
-error; recover state and resume only the outstanding operation, without creating
-a duplicate successor. Do not project a completed replacement until it succeeds.
+Only a direct, explicit operator request authorizes replacement; installed
+`h-decide` defines the procedure. Follow it to verify the current old record and
+any provided existing successor before creating anything. Reuse a verified,
+reviewed existing successor when applicable; never fabricate refs or switch
+routes. Otherwise create the successor first, retain its exact returned
+DecisionRecord ID, then link the exact old and new IDs through the documented
+CLI route. Never use an MCP supersede alias or probe unknown capabilities.
+If create has an unknown outcome, do not blindly retry: recover the exact
+reviewed ID and results. No second create until noncreation is proven; stop on
+ambiguity. If creation succeeds but linking fails, retain both IDs and the error,
+recover state and resume only the outstanding operation without a duplicate.
+After linking, the lineage check with `haft_query(action="related")` for both
+exact IDs is read-only. This is separate from `h-verify`, which may write
+baseline, evidence, measure and drain records but never performs replacement.
+Do not project a completed replacement until linking and lineage checks succeed.
 
 Use returned IDs and carrier paths in `.haft/problems/`, `.haft/solutions/`,
 `.haft/decisions/` and `.haft/evidence/`. Preserve exact typed record references;
