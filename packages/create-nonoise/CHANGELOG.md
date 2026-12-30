@@ -1,5 +1,12 @@
 # create-nonoise
 
+## 1.9.1
+
+### Patch Changes
+
+- Prepare the Haft v9.1.1-nonoise.2 pin and align decision replacement guidance with h-decide: require explicit operator authorization, create the successor before superseding the old ID, preserve partial results, keep the post-link lineage check read-only, and ensure h-verify never performs replacement. Release remains gated on checksum-verified fork assets and binary/platform smoke tests.
+- Isolate CLI tests with disposable home directories and an offline fetch guard.
+
 ## 1.9.0
 
 ### Minor Changes
