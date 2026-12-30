@@ -512,10 +512,12 @@ only when the FPF gate fires (see [FPF gate and development modes](#fpf-gate-and
 a lightweight decision needs no Haft runtime. The installation below is unchanged.
 
 Scaffold and `--upgrade` install Haft in both native and embed modes. The temporary
-MIT fork `russosalv/haft`, pinned to `v9.1.1-nonoise.1`, fixes the validity dates
-that make upstream v9.1.0 initialization fail after 2026-09-18 (upstream #122).
-The fork is published as a standalone repository (not a GitHub fork) at
-[`russosalv/haft` v9.1.1-nonoise.1](https://github.com/russosalv/haft/releases/tag/v9.1.1-nonoise.1).
+MIT fork `russosalv/haft`, pinned to `v9.1.1-nonoise.2`, fixes the validity dates
+that make upstream v9.1.0 initialization fail after 2026-09-18 (upstream #122),
+and corrects decision replacement order. This is an unpublished candidate pin;
+see the [release gates](haft-release-nonoise-2.md) before shipping NONoise.
+The planned release in the standalone repository (not a GitHub fork) is
+[`russosalv/haft` v9.1.1-nonoise.2](https://github.com/russosalv/haft/releases/tag/v9.1.1-nonoise.2).
 Linux assets are built outside CI; darwin-arm64 is built by the manual
 `nonoise-darwin.yml` workflow on a macOS runner, which appends its line to
 `checksums.txt`. The inherited upstream workflows are disabled in that repository.

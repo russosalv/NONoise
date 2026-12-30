@@ -64,6 +64,15 @@ is not a binding route. Discover `haft interface decision.decide --json`, run
 the spec-binding preflight, and use the reviewed input-file CLI route specified
 by `h-decide`. Do not bypass kernel errors or invent refs.
 
+For replacement, the installed `h-decide` is the authority: create the successor
+first, retain its exact returned new DecisionRecord ID, then supersede the exact
+old DecisionRecord ID with that new ID through the documented CLI route. Never
+use an MCP supersede alias or probe unknown capabilities. Verification is
+read-only; it does not authorize or perform replacement. If creation succeeds
+but supersession fails, retain the new ID and report the old ID, new ID and
+error; recover state and resume only the outstanding operation, without creating
+a duplicate successor. Do not project a completed replacement until it succeeds.
+
 Use returned IDs and carrier paths in `.haft/problems/`, `.haft/solutions/`,
 `.haft/decisions/` and `.haft/evidence/`. Preserve exact typed record references;
 never derive them from filenames. Do not create a duplicate FPF register under

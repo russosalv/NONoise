@@ -1146,6 +1146,15 @@ Record \`host_routed_operator_request\` honestly. Only successful kernel results
 establish an ID/path; recover the exact result on uncertain completion before
 retrying to avoid duplicate decisions.
 
+For replacement, the installed \`h-decide\` is the authority: create the successor
+first, retain its exact returned new DecisionRecord ID, then supersede the exact
+old DecisionRecord ID with that new ID through the documented CLI route. Never
+use an MCP supersede alias or probe unknown capabilities. Verification is
+read-only; it does not authorize or perform replacement. If creation succeeds
+but supersession fails, retain the new ID and report the old ID, new ID and
+error; recover state and resume only the outstanding operation, without creating
+a duplicate successor. Do not project a completed replacement until it succeeds.
+
 For acceptance set \`status: validated\`; for an explicit rejection of the set
 use the kernel's supported \`ChoiceResult\` (\`reject_current_set\`) and set
 \`status: rejected\` only once the rejection is recorded. Revision/defer leaves
@@ -10518,6 +10527,15 @@ is not a binding route. Discover \`haft interface decision.decide --json\`, run
 the spec-binding preflight, and use the reviewed input-file CLI route specified
 by \`h-decide\`. Do not bypass kernel errors or invent refs.
 
+For replacement, the installed \`h-decide\` is the authority: create the successor
+first, retain its exact returned new DecisionRecord ID, then supersede the exact
+old DecisionRecord ID with that new ID through the documented CLI route. Never
+use an MCP supersede alias or probe unknown capabilities. Verification is
+read-only; it does not authorize or perform replacement. If creation succeeds
+but supersession fails, retain the new ID and report the old ID, new ID and
+error; recover state and resume only the outstanding operation, without creating
+a duplicate successor. Do not project a completed replacement until it succeeds.
+
 Use returned IDs and carrier paths in \`.haft/problems/\`, \`.haft/solutions/\`,
 \`.haft/decisions/\` and \`.haft/evidence/\`. Preserve exact typed record references;
 never derive them from filenames. Do not create a duplicate FPF register under
@@ -17262,6 +17280,15 @@ MCP \`haft_decision(action="decide")\` rejects binding and is not a shortcut.
 Record \`host_routed_operator_request\` honestly. Only successful kernel results
 establish an ID/path; recover the exact result on uncertain completion before
 retrying to avoid duplicate decisions.
+
+For replacement, the installed \`h-decide\` is the authority: create the successor
+first, retain its exact returned new DecisionRecord ID, then supersede the exact
+old DecisionRecord ID with that new ID through the documented CLI route. Never
+use an MCP supersede alias or probe unknown capabilities. Verification is
+read-only; it does not authorize or perform replacement. If creation succeeds
+but supersession fails, retain the new ID and report the old ID, new ID and
+error; recover state and resume only the outstanding operation, without creating
+a duplicate successor. Do not project a completed replacement until it succeeds.
 
 For acceptance set \`status: validated\`; for an explicit rejection of the set
 use the kernel's supported \`ChoiceResult\` (\`reject_current_set\`) and set
@@ -26635,6 +26662,15 @@ is not a binding route. Discover \`haft interface decision.decide --json\`, run
 the spec-binding preflight, and use the reviewed input-file CLI route specified
 by \`h-decide\`. Do not bypass kernel errors or invent refs.
 
+For replacement, the installed \`h-decide\` is the authority: create the successor
+first, retain its exact returned new DecisionRecord ID, then supersede the exact
+old DecisionRecord ID with that new ID through the documented CLI route. Never
+use an MCP supersede alias or probe unknown capabilities. Verification is
+read-only; it does not authorize or perform replacement. If creation succeeds
+but supersession fails, retain the new ID and report the old ID, new ID and
+error; recover state and resume only the outstanding operation, without creating
+a duplicate successor. Do not project a completed replacement until it succeeds.
+
 Use returned IDs and carrier paths in \`.haft/problems/\`, \`.haft/solutions/\`,
 \`.haft/decisions/\` and \`.haft/evidence/\`. Preserve exact typed record references;
 never derive them from filenames. Do not create a duplicate FPF register under
@@ -33226,7 +33262,7 @@ test('falls back to substring search when Redis is unavailable', () => {})
   ".agents/skills/arch-brainstorm/references/folder-conventions.md": "ec5e559412ca7cf8005504fe43957fc0a1cd29516aaceafaffdee09897a8dc3d",
   ".agents/skills/arch-brainstorm/references/prd-template.md": "16981666519428962f56e610c66462f453378be6539a568e70e550ec3e52aee1",
   ".agents/skills/arch-brainstorm/SKILL.md": "ff5f6288da4e231cb0a4731942a7c11042e40a8862479c3bec23e33dbf0f7b27",
-  ".agents/skills/arch-decision/SKILL.md": "8fb5fc17cabf93d56c3d50ec36d41d2da0a3ed452f0dfa1035d1089698356f08",
+  ".agents/skills/arch-decision/SKILL.md": "89dbf240d891a82b1246e493f0996e5c2cf97a18c78545baf0f225bda88cade6",
   ".agents/skills/arch-sync/SKILL.md": "de4a871a6537dfd8e57b829de58a7b86a3f9c6c7dbd718270a4b7d0613307cd6",
   ".agents/skills/atr/references/paseo.md": "9a3c23dd259ed25217a064deece22af504e707b7d4f9e7a6672e0cd8c6ecb15f",
   ".agents/skills/atr/references/templates.md": "376178663bbd1fdf78bac5254f8616dd7af33ad3264f49d5b47c99bf4070d1a2",
@@ -33278,7 +33314,7 @@ test('falls back to substring search when Redis is unavailable', () => {})
   ".agents/skills/polly/references/sdlc-flow.default.md": "4e391b41e07ef97689ac10a899486d4e5260e9978098223af5ca9c0fca25e5e6",
   ".agents/skills/polly/SKILL.md": "50813526b9a54e16c8ff7bacfe9bf07664298d9ab3610bf903a71438c2c43e69",
   ".agents/skills/production-audit/SKILL.md": "98791f4483bc0fe36bac2d878428365b75f7ab697aa3003ed914a1543df7d210",
-  ".agents/skills/quint-fpf/SKILL.md": "bc54ef9c294824b8c15799bf47f241f76624e297e0edfe30f5b91b15a2303866",
+  ".agents/skills/quint-fpf/SKILL.md": "527876896e39e543fda3630b6cb07090baa068badba425625d0c708899f87358",
   ".agents/skills/rea-setup/SKILL.md": "33e7ea0e33bc5a1590ab740978477bb530be13b55652d35e3a6d1d9438499108",
   ".agents/skills/requirements-ingest/references/ingestion-heuristics.md": "d91cea7f1dcdb55b09bda63be31348120083d70ab01e36f9178f2d6d09d5e6af",
   ".agents/skills/requirements-ingest/references/requirement-file-template.md": "447b4155e3fe8f09249a92145a5cfcf82c07b46f481c9cdd215d221837035bf1",
@@ -33327,7 +33363,7 @@ test('falls back to substring search when Redis is unavailable', () => {})
   ".claude/skills/arch-brainstorm/references/folder-conventions.md": "ec5e559412ca7cf8005504fe43957fc0a1cd29516aaceafaffdee09897a8dc3d",
   ".claude/skills/arch-brainstorm/references/prd-template.md": "16981666519428962f56e610c66462f453378be6539a568e70e550ec3e52aee1",
   ".claude/skills/arch-brainstorm/SKILL.md": "ff5f6288da4e231cb0a4731942a7c11042e40a8862479c3bec23e33dbf0f7b27",
-  ".claude/skills/arch-decision/SKILL.md": "8fb5fc17cabf93d56c3d50ec36d41d2da0a3ed452f0dfa1035d1089698356f08",
+  ".claude/skills/arch-decision/SKILL.md": "89dbf240d891a82b1246e493f0996e5c2cf97a18c78545baf0f225bda88cade6",
   ".claude/skills/arch-sync/SKILL.md": "de4a871a6537dfd8e57b829de58a7b86a3f9c6c7dbd718270a4b7d0613307cd6",
   ".claude/skills/atr/references/paseo.md": "9a3c23dd259ed25217a064deece22af504e707b7d4f9e7a6672e0cd8c6ecb15f",
   ".claude/skills/atr/references/templates.md": "376178663bbd1fdf78bac5254f8616dd7af33ad3264f49d5b47c99bf4070d1a2",
@@ -33379,7 +33415,7 @@ test('falls back to substring search when Redis is unavailable', () => {})
   ".claude/skills/polly/references/sdlc-flow.default.md": "4e391b41e07ef97689ac10a899486d4e5260e9978098223af5ca9c0fca25e5e6",
   ".claude/skills/polly/SKILL.md": "50813526b9a54e16c8ff7bacfe9bf07664298d9ab3610bf903a71438c2c43e69",
   ".claude/skills/production-audit/SKILL.md": "98791f4483bc0fe36bac2d878428365b75f7ab697aa3003ed914a1543df7d210",
-  ".claude/skills/quint-fpf/SKILL.md": "bc54ef9c294824b8c15799bf47f241f76624e297e0edfe30f5b91b15a2303866",
+  ".claude/skills/quint-fpf/SKILL.md": "527876896e39e543fda3630b6cb07090baa068badba425625d0c708899f87358",
   ".claude/skills/rea-setup/SKILL.md": "33e7ea0e33bc5a1590ab740978477bb530be13b55652d35e3a6d1d9438499108",
   ".claude/skills/requirements-ingest/references/ingestion-heuristics.md": "d91cea7f1dcdb55b09bda63be31348120083d70ab01e36f9178f2d6d09d5e6af",
   ".claude/skills/requirements-ingest/references/requirement-file-template.md": "447b4155e3fe8f09249a92145a5cfcf82c07b46f481c9cdd215d221837035bf1",
