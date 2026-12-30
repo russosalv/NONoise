@@ -142,6 +142,15 @@ Record `host_routed_operator_request` honestly. Only successful kernel results
 establish an ID/path; recover the exact result on uncertain completion before
 retrying to avoid duplicate decisions.
 
+For replacement, the installed `h-decide` is the authority: create the successor
+first, retain its exact returned new DecisionRecord ID, then supersede the exact
+old DecisionRecord ID with that new ID through the documented CLI route. Never
+use an MCP supersede alias or probe unknown capabilities. Verification is
+read-only; it does not authorize or perform replacement. If creation succeeds
+but supersession fails, retain the new ID and report the old ID, new ID and
+error; recover state and resume only the outstanding operation, without creating
+a duplicate successor. Do not project a completed replacement until it succeeds.
+
 For acceptance set `status: validated`; for an explicit rejection of the set
 use the kernel's supported `ChoiceResult` (`reject_current_set`) and set
 `status: rejected` only once the rejection is recorded. Revision/defer leaves

@@ -51,6 +51,9 @@ describe('verified machine installation', () => {
   it('downloads from a local server, retries 503, verifies checksum, installs atomically and reuses pinned binary', async () => {
     const real = await vi.importActual<typeof import('node:child_process')>('node:child_process');
     put('payload/haft', `#!/bin/sh\necho "haft version ${HAFT_VERSION}"\n`);
+    put('.local/bin/haft', '#!/bin/sh\necho "haft version v9.1.1-nonoise.1"\n');
+    const { chmodSync } = await import('node:fs');
+    chmodSync(join(root, '.local/bin/haft'), 0o755);
     const archive = join(root, 'release.tar.gz'); real.execFileSync('tar', ['-czf', archive, '-C', join(root, 'payload'), 'haft']);
     const bytes = readFileSync(archive), sum = createHash('sha256').update(bytes).digest('hex');
     let downloads = 0, checks = 0;
@@ -112,6 +115,27 @@ describe('project integration and doctor', () => {
     expect((await installHaft(root,selected)).ok).toBe(true);
     expect(exec.mock.calls.filter(([,args]) => args?.[0] === 'init')).toHaveLength(1);
     expect(readFileSync(join(root,'.nonoise/haft.json'),'utf8')).toBe(receipt);
+  });
+  it('re-initializes an old receipt once without deleting project records', async () => {
+    expect(HAFT_VERSION).toBe('v9.1.1-nonoise.2');
+    runtime();
+    carriers(['--claude', '--codex']);
+    put('.nonoise/haft.json', JSON.stringify({ version: 'v9.1.1-nonoise.1', args: ['init', '--local', '--claude', '--codex'] }));
+    put('.agents/skills/h-decide/SKILL.md', 'old installed decision guidance');
+    const records = {
+      '.haft/decisions/existing.md': 'existing decision',
+      '.haft/evidence/observed.md': 'existing evidence',
+      '.quint/user.md': 'user ledger',
+      'docs/prd/fixture.md': 'user PRD',
+    };
+    for (const [path, content] of Object.entries(records)) put(path, content);
+    expect((await installHaft(root, ai)).ok).toBe(true);
+    expect(JSON.parse(readFileSync(join(root, '.nonoise/haft.json'), 'utf8')).version).toBe(HAFT_VERSION);
+    expect(readFileSync(join(root, '.agents/skills/h-decide/SKILL.md'), 'utf8')).toBe('# h-decide\n');
+    expect(exec.mock.calls.some(([, args]) => args?.[0] === 'spec')).toBe(false);
+    expect((await installHaft(root, ai)).ok).toBe(true);
+    expect(exec.mock.calls.filter(([, args]) => args?.[0] === 'init')).toHaveLength(1);
+    for (const [path, content] of Object.entries(records)) expect(readFileSync(join(root, path), 'utf8')).toBe(content);
   });
   it('does not commit or initialize Git during recovery', async () => {
     runtime(); const impl=exec.getMockImplementation()!;

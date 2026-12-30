@@ -6,8 +6,8 @@ import { dirname, join, delimiter, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import type { AiTools } from './types.js';
 
-// Change these two constants to return to upstream after its date fix ships.
-export const HAFT_VERSION = 'v9.1.1-nonoise.1';
+// Change these two constants to return to upstream after its date and decision-order fixes ship.
+export const HAFT_VERSION = 'v9.1.1-nonoise.2';
 export const HAFT_REPO = 'russosalv/haft';
 export const HAFT_SKILLS = ['h-commission', 'h-compare', 'h-decide', 'h-diagnose', 'h-explore', 'h-frame', 'h-note', 'h-onboard', 'h-reason', 'h-spec', 'h-status', 'h-verify'];
 type Result = { ok: boolean; output: string };
